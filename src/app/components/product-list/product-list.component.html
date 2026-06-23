@@ -1,0 +1,42 @@
+<!-- AI-Generated Code - 2026-01-23 - Auto -->
+<div class="product-list-container">
+  <div class="hero-section">
+    <h1>Discover Your Style</h1>
+    <p>Shop the latest trends in men's and women's fashion</p>
+  </div>
+
+  <div class="filter-section">
+    <div class="filter-buttons">
+      <button 
+        class="filter-btn" 
+        [class.active]="selectedCategory === 'all'"
+        (click)="filterByCategory('all')">
+        All Products
+      </button>
+      <button 
+        class="filter-btn" 
+        [class.active]="selectedCategory === 'men'"
+        (click)="filterByCategory('men')">
+        Men's Clothing
+      </button>
+      <button 
+        class="filter-btn" 
+        [class.active]="selectedCategory === 'women'"
+        (click)="filterByCategory('women')">
+        Women's Clothing
+      </button>
+    </div>
+  </div>
+
+  <div class="products-grid">
+    @for (product of filteredProducts; track product.id) {
+      <app-product-card [product]="product"></app-product-card>
+    }
+  </div>
+
+  @if (filteredProducts.length === 0) {
+    <div class="no-products">
+      <p>No products found in this category.</p>
+    </div>
+  }
+</div>
